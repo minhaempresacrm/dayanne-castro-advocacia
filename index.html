@@ -6394,51 +6394,50 @@
           document.head.appendChild(dynStyle);
         }
         dynStyle.textContent = `
-          .bg-\[\#5C1618\] { background-color: ${primary} !important; }
-          .bg-\[\#3E0E10\] { background-color: ${primaryDark} !important; }
-          .bg-\[\#220507\] { background-color: ${primaryDeep} !important; }
-          .bg-\[\#5C1618\]\/10 { background-color: ${primary}1A !important; }
-          .dark .dark\:bg-\[\#5C1618\]\/30 { background-color: ${primary}55 !important; }
-          .hover\:bg-\[\#3E0E10\]:hover { background-color: ${primaryDark} !important; }
-          .hover\:bg-\[\#5C1618\]:hover { background-color: ${primary} !important; }
-          .group:hover .group-hover\:bg-\[\#3E0E10\] { background-color: ${primaryDark} !important; }
-          .text-\[\#5C1618\] { color: ${primary} !important; }
-          .hover\:text-\[\#5C1618\]:hover { color: ${primary} !important; }
-          .group:hover .group-hover\:text-\[\#5C1618\] { color: ${primary} !important; }
-          .text-\[\#28080A\] { color: ${primaryDeep} !important; }
-          .text-\[\#7A541B\] { color: ${primary} !important; }
-          .text-\[\#C8A25A\] { color: ${accent} !important; }
-          .text-\[\#E5C888\] { color: ${accentLight} !important; }
-          .dark .dark\:text-\[\#E5C888\] { color: ${accentLight} !important; }
-          .dark .dark\:hover\:text-\[\#E5C888\]:hover { color: ${accentLight} !important; }
-          .dark .group:hover .dark\:group-hover\:text-\[\#E5C888\] { color: ${accentLight} !important; }
-          .bg-\[\#C8A25A\] { background-color: ${accent} !important; }
-          .bg-\[\#C8A25A\]\/12 { background-color: ${accent}20 !important; }
-          .bg-\[\#C8A25A\]\/25 { background-color: ${accent}40 !important; }
-          .dark .dark\:bg-\[\#C8A25A\]\/20 { background-color: ${accent}33 !important; }
-          .bg-\[\#FAF3E3\], .bg-\[\#FDF8EE\] { background-color: ${accentSoft} !important; }
-          .hover\:bg-\[\#F3E6C9\]:hover, .hover\:bg-\[\#FDF8EE\]:hover { background-color: ${accentHover} !important; }
-          .border-\[\#C8A25A\] { border-color: ${accent} !important; }
-          .border-\[\#C8A25A\]\/20, .border-\[\#C8A25A\]\/25, .border-\[\#C8A25A\]\/30, .border-\[\#C8A25A\]\/35, .border-\[\#C8A25A\]\/40, .border-\[\#C8A25A\]\/45, .border-\[\#C8A25A\]\/50, .border-\[\#C8A25A\]\/60 { border-color: ${accent}6B !important; }
-          .hover\:border-\[\#5C1618\]:hover { border-color: ${primary} !important; }
-          .hover\:border-\[\#C8A25A\]:hover { border-color: ${accent} !important; }
-          .focus\:ring-\[\#5C1618\]:focus { --tw-ring-color: ${primary} !important; }
-          .accent-\[\#5C1618\] { accent-color: ${primary} !important; }
-          .file\:bg-\[\#5C1618\]::file-selector-button { background-color: ${primary} !important; }
-          .file\:text-\[\#E5C888\]::file-selector-button { color: ${accentLight} !important; }
-          .from-\[\#5C1618\] { --tw-gradient-from: ${primary} var(--tw-gradient-from-position) !important; --tw-gradient-to: ${primary}00 var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
-          .from-\[\#3E0E10\] { --tw-gradient-from: ${primaryDark} var(--tw-gradient-from-position) !important; --tw-gradient-to: ${primaryDark}00 var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
-          .via-\[\#471012\], .via-\[\#5C1618\], .via-\[\#8F282C\] { --tw-gradient-to: ${primaryDeep} var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), ${primaryMid} var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
-          .to-\[\#340A0C\], .to-\[\#3E0E10\] { --tw-gradient-to: ${primaryDeep} var(--tw-gradient-to-position) !important; }
-          .to-\[\#C8A25A\] { --tw-gradient-to: ${accent} var(--tw-gradient-to-position) !important; }
+          [class~="bg-[#5C1618]"] { background-color: ${primary} !important; }
+          [class~="bg-[#3E0E10]"] { background-color: ${primaryDark} !important; }
+          [class~="bg-[#220507]"] { background-color: ${primaryDeep} !important; }
+          [class~="bg-[#5C1618]/10"] { background-color: ${primary}1A !important; }
+          .dark [class~="dark:bg-[#5C1618]/30"] { background-color: ${primary}55 !important; }
+          [class~="hover:bg-[#3E0E10]"]:hover { background-color: ${primaryDark} !important; }
+          [class~="hover:bg-[#5C1618]"]:hover { background-color: ${primary} !important; }
+          .group:hover [class~="group-hover:bg-[#3E0E10]"] { background-color: ${primaryDark} !important; }
+          [class~="text-[#5C1618]"] { color: ${primary} !important; }
+          [class~="hover:text-[#5C1618]"]:hover { color: ${primary} !important; }
+          .group:hover [class~="group-hover:text-[#5C1618]"] { color: ${primary} !important; }
+          [class~="text-[#28080A]"] { color: ${primaryDeep} !important; }
+          [class~="text-[#7A541B]"] { color: ${primary} !important; }
+          [class~="text-[#C8A25A]"] { color: ${accent} !important; }
+          [class~="text-[#E5C888]"] { color: ${accentLight} !important; }
+          .dark [class~="dark:text-[#E5C888]"] { color: ${accentLight} !important; }
+          .dark [class~="dark:hover:text-[#E5C888]"]:hover { color: ${accentLight} !important; }
+          .dark .group:hover [class~="dark:group-hover:text-[#E5C888]"] { color: ${accentLight} !important; }
+          [class~="bg-[#C8A25A]"] { background-color: ${accent} !important; }
+          [class~="bg-[#C8A25A]/12"] { background-color: ${accent}20 !important; }
+          [class~="bg-[#C8A25A]/25"] { background-color: ${accent}40 !important; }
+          .dark [class~="dark:bg-[#C8A25A]/20"] { background-color: ${accent}33 !important; }
+          [class~="bg-[#FAF3E3]"], [class~="bg-[#FDF8EE]"] { background-color: ${accentSoft} !important; }
+          [class~="hover:bg-[#F3E6C9]"]:hover, [class~="hover:bg-[#FDF8EE]"]:hover { background-color: ${accentHover} !important; }
+          [class~="border-[#C8A25A]"] { border-color: ${accent} !important; }
+          [class*="border-[#C8A25A]/"] { border-color: ${accent}6B !important; }
+          [class~="hover:border-[#5C1618]"]:hover { border-color: ${primary} !important; }
+          [class~="hover:border-[#C8A25A]"]:hover { border-color: ${accent} !important; }
+          [class~="focus:ring-[#5C1618]"]:focus { --tw-ring-color: ${primary} !important; }
+          [class~="accent-[#5C1618]"] { accent-color: ${primary} !important; }
+          [class~="file:bg-[#5C1618]"]::file-selector-button { background-color: ${primary} !important; }
+          [class~="file:text-[#E5C888]"]::file-selector-button { color: ${accentLight} !important; }
+          [class~="from-[#5C1618]"] { background-image: linear-gradient(90deg, ${primary}, ${primaryDark}) !important; }
+          #btn-login-submit { background-image: linear-gradient(90deg, ${primary} 0%, ${primaryDark} 55%, ${primaryDeep} 100%) !important; box-shadow: 0 12px 24px -6px ${primary}77 !important; }
+          [class*="bg-[#FCFBF9]"] { background-color: #FAF9F5 !important; }
+          .dark [class*="bg-[#FCFBF9]"] { background-color: #0F172A !important; }
           .nl-pipeline-step.active { background: linear-gradient(135deg, ${primary} 0%, ${primaryDark} 100%) !important; color: ${accentLight} !important; border-color: ${accent} !important; }
           .nl-pipeline-step.completed { border-color: ${accent} !important; }
           .nl-bento-card:hover { border-color: ${accent}99 !important; }
           .kanban-task-card[data-prio="Alta"] { border-left-color: ${accent} !important; }
           .kanban-task-card[data-prio="Média"] { border-left-color: ${primary} !important; }
           .nl-btn-shimmer { background: linear-gradient(135deg, ${primary} 0%, ${primaryDark} 100%) !important; }
-          #login-logo-box { background-color: ${primary} !important; border-color: ${accent}80 !important; padding: 0.5rem !important; }
-          #sidebar-logo-img, #mobile-logo-img, #mobile-drawer-logo-img, #client-logo-img { background-color: ${primary} !important; border-radius: 0.75rem !important; }
+          #login-logo-box { background-color: ${primary} !important; border-color: ${accent}99 !important; padding: 0.45rem !important; box-shadow: 0 12px 28px -8px ${primary}66 !important; }
+          #sidebar-logo-img, #mobile-logo-img, #mobile-drawer-logo-img, #client-logo-img { background-color: ${primary} !important; border-radius: 0.75rem !important; padding: 2px; }
         `;
       }
 
