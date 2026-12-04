@@ -724,7 +724,7 @@
             <div id="sidebar-avatar-initials" class="w-8 h-8 rounded-full bg-[#5C1618] border border-[#C8A25A] flex items-center justify-center text-xs font-bold text-[#E5C888]">NL</div>
             <div class="truncate">
               <div id="sidebar-user-name" class="text-xs font-bold text-white truncate">Dra. Nathalia Lisboa</div>
-              <div class="text-xs text-[#E5C888]">Advogada Titular</div>
+              <div id="sidebar-user-role" class="text-xs text-[#E5C888]">Advogada Titular</div>
             </div>
           </div>
           <div class="flex items-center gap-1">
@@ -1828,8 +1828,13 @@
     function buildMonogramDataUri(name, primaryHex, accentHex) {
       const ini = computeOfficeInitials(name).replace(/[^A-Z0-9]/g, '') || 'PJ';
       const p1 = safeHexColor(primaryHex, '#0F294A');
-      const p2 = safeHexColor(accentHex, '#D4AF37');
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="${p1}"/><rect x="6" y="6" width="84" height="84" rx="18" fill="none" stroke="${p2}" stroke-width="2.5"/><text x="48" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="${p2}">${ini}</text></svg>`;
+      let p2 = safeHexColor(accentHex, '#D4AF37');
+      const lum = (hex) => {
+        const h = hex.replace('#', '');
+        return 0.299 * parseInt(h.slice(0,2),16) + 0.587 * parseInt(h.slice(2,4),16) + 0.114 * parseInt(h.slice(4,6),16);
+      };
+      if (Math.abs(lum(p1) - lum(p2)) < 75) p2 = '#F8FAFC';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="${p1}"/><rect x="6" y="6" width="84" height="84" rx="18" fill="none" stroke="${p2}" stroke-width="2.5"/><text x="48" y="59" text-anchor="middle" font-family="Georgia,serif" font-size="36" font-weight="700" fill="${p2}">${ini}</text></svg>`;
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
@@ -6439,10 +6444,10 @@
           .kanban-task-card[data-prio="Alta"] { border-left-color: ${accent} !important; }
           .kanban-task-card[data-prio="Média"] { border-left-color: ${primary} !important; }
           .nl-btn-shimmer { background: linear-gradient(135deg, ${primary} 0%, ${primaryDark} 100%) !important; }
-          #login-logo-box, #sidebar-logo-box, #client-logo-box { background-color: ${primary} !important; border-color: ${accent}99 !important; padding: 0 !important; overflow: hidden !important; box-shadow: 0 12px 28px -8px ${primary}66 !important; }
+          #login-logo-box, #sidebar-logo-box, #client-logo-box { background-color: ${primary} !important; border-color: ${accent}99 !important; padding: ${safeHttpsLogoUrl(escObj.logo_url) ? '0' : '0.75rem'} !important; overflow: hidden !important; box-shadow: 0 12px 28px -8px ${primary}66 !important; }
           #sidebar-logo-box { width: 100% !important; }
-          #sidebar-logo-img { width: 100% !important; height: auto !important; object-fit: contain !important; display: block !important; border-radius: 0 !important; padding: 0 !important; background-color: ${primary} !important; }
-          #login-logo-img { width: 256px !important; max-width: 100% !important; height: auto !important; object-fit: contain !important; display: block !important; border-radius: 0 !important; padding: 0 !important; background-color: ${primary} !important; }
+          #sidebar-logo-img { width: ${safeHttpsLogoUrl(escObj.logo_url) ? '100%' : '84px'} !important; height: ${safeHttpsLogoUrl(escObj.logo_url) ? 'auto' : '84px'} !important; max-height: 155px !important; margin: 0 auto !important; object-fit: contain !important; display: block !important; border-radius: ${safeHttpsLogoUrl(escObj.logo_url) ? '0' : '1rem'} !important; padding: 0 !important; background-color: ${primary} !important; }
+          #login-logo-img { width: ${safeHttpsLogoUrl(escObj.logo_url) ? '256px' : '96px'} !important; max-width: 100% !important; height: ${safeHttpsLogoUrl(escObj.logo_url) ? 'auto' : '96px'} !important; margin: 0 auto !important; object-fit: contain !important; display: block !important; border-radius: ${safeHttpsLogoUrl(escObj.logo_url) ? '0' : '1rem'} !important; padding: 0 !important; background-color: ${primary} !important; }
           #client-logo-img, #mobile-logo-img, #mobile-drawer-logo-img { padding: 0 !important; background-color: ${primary} !important; object-fit: cover !important; display: block !important; }
         `;
       }
@@ -6517,6 +6522,12 @@
       if (docsH) docsH.textContent = 'Documentos Disponibilizados por ' + nomeAdv;
       const sideIni = document.getElementById('sidebar-avatar-initials');
       if (sideIni) sideIni.textContent = computeOfficeInitials(nomeEsc);
+      const sideRole = document.getElementById('sidebar-user-role');
+      if (sideRole) {
+        const trat = String(escObj.tratamento || '').trim().toLowerCase();
+        const isMasc = (trat === 'dr.' || trat === 'dr') || (/^dr\.?\s/i.test(nomeAdv) && !/^dra\.?\s/i.test(nomeAdv));
+        sideRole.textContent = isMasc ? 'Advogado Titular' : 'Advogada Titular';
+      }
     }
 
     function openWhiteLabelConfigModal() {
