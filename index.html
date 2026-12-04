@@ -1740,7 +1740,8 @@
       if (path.includes('/darcy-luiz-advocacia')) {
         return { slug: 'darcy-luiz', strict: true, neutralPortal: false };
       }
-      if (path.includes('/dayanne-castro-advocacia')) {
+      const host = (window.location.hostname || '').toLowerCase();
+      if (host.includes('dayanne') || path.includes('/dayanne-castro-advocacia')) {
         return { slug: 'dayanne-castro', strict: true, neutralPortal: false };
       }
       if (path.includes('/rpmaster/') || path.endsWith('/sistema.html')) {
@@ -6438,8 +6439,11 @@
           .kanban-task-card[data-prio="Alta"] { border-left-color: ${accent} !important; }
           .kanban-task-card[data-prio="Média"] { border-left-color: ${primary} !important; }
           .nl-btn-shimmer { background: linear-gradient(135deg, ${primary} 0%, ${primaryDark} 100%) !important; }
-          #login-logo-box { background-color: ${primary} !important; border-color: ${accent}99 !important; padding: 0.45rem !important; box-shadow: 0 12px 28px -8px ${primary}66 !important; }
-          #sidebar-logo-img, #mobile-logo-img, #mobile-drawer-logo-img, #client-logo-img { background-color: ${primary} !important; border-radius: 0.75rem !important; padding: 2px; }
+          #login-logo-box, #sidebar-logo-box, #client-logo-box { background-color: ${primary} !important; border-color: ${accent}99 !important; padding: 0 !important; overflow: hidden !important; box-shadow: 0 12px 28px -8px ${primary}66 !important; }
+          #sidebar-logo-box { width: 100% !important; min-height: 112px !important; }
+          #sidebar-logo-img { width: 100% !important; height: 118px !important; object-fit: cover !important; object-position: center !important; display: block !important; border-radius: 0 !important; padding: 0 !important; background-color: ${primary} !important; }
+          #login-logo-img { width: 236px !important; max-width: 100% !important; height: 126px !important; object-fit: cover !important; object-position: center !important; display: block !important; border-radius: 0 !important; padding: 0 !important; background-color: ${primary} !important; }
+          #client-logo-img, #mobile-logo-img, #mobile-drawer-logo-img { padding: 0 !important; background-color: ${primary} !important; object-fit: cover !important; display: block !important; }
         `;
       }
 
@@ -6482,14 +6486,17 @@
         if (screen) {
           screen.style.backgroundImage = `radial-gradient(900px 500px at 50% 42%, ${accent}26, transparent 70%), linear-gradient(160deg, #090D16 0%, ${primary} 100%)`;
         }
+        const squareIcon = safeLogo && safeLogo.includes('logo-dayanne.jpg')
+          ? safeLogo.replace('logo-dayanne.jpg', 'icon-192.png')
+          : (safeLogo || monogram);
         const sideImg = document.getElementById('sidebar-logo-img');
         if (sideImg) { sideImg.src = safeLogo || monogram; sideImg.alt = nomeEsc; }
         const mobImg = document.getElementById('mobile-logo-img');
-        if (mobImg) { mobImg.src = safeLogo || monogram; mobImg.alt = nomeEsc; }
+        if (mobImg) { mobImg.src = squareIcon; mobImg.alt = nomeEsc; }
         const drwImg = document.getElementById('mobile-drawer-logo-img');
-        if (drwImg) { drwImg.src = safeLogo || monogram; drwImg.alt = nomeEsc; }
+        if (drwImg) { drwImg.src = squareIcon; drwImg.alt = nomeEsc; }
         const cliImg = document.getElementById('client-logo-img');
-        if (cliImg) { cliImg.src = safeLogo || monogram; cliImg.alt = nomeEsc; }
+        if (cliImg) { cliImg.src = squareIcon; cliImg.alt = nomeEsc; }
       }
 
       const mobName = document.getElementById('mobile-brand-name');
